@@ -1,5 +1,10 @@
-from hashmap import HashMap
 
+from contact import Contact
+from hashmap import HashMap
+from contact_book import ContactBook
+
+
+# HashMap tests
 
 def test_put_and_get():
     contacts = HashMap()
@@ -44,3 +49,107 @@ def test_hashmap_resizes():
 
     assert contacts.capacity == 16
     assert len(contacts) == 7
+
+
+# Contact tests
+
+def test_create_contact():
+    contact = Contact("John Smith", "07123456789", "john@email.com")
+
+    assert contact.name == "John Smith"
+    assert contact.phone == "07123456789"
+    assert contact.email == "john@email.com"
+
+
+def test_contact_rejects_empty_name():
+    try:
+        Contact("", "07123456789")
+        assert False
+    except ValueError:
+        assert True
+
+
+def test_contact_rejects_invalid_phone():
+    try:
+        Contact("John Smith", "phone123")
+        assert False
+    except ValueError:
+        assert True
+
+
+# ContactBook tests
+
+def test_add_and_find_contact():
+    book = ContactBook()
+    contact = Contact("John Smith", "07123456789")
+
+    book.add(contact)
+
+    assert book.find("John Smith") == contact
+    assert len(book.contacts) == 1
+
+
+def test_contactbook_rejects_duplicate_name():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+
+    try:
+        book.add(Contact("John Smith", "07987654321"))
+        assert False
+    except ValueError:
+        assert True
+
+
+def test_contactbook_update():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+
+    result = book.update("John Smith", phone="07987654321")
+
+    assert result is True
+    assert book.find("John Smith").phone == "07987654321"
+
+
+def test_contactbook_remove():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+
+    result = book.remove("John Smith")
+
+    assert result is True
+    assert book.find("John Smith") is None
+
+
+def test_contacts_are_sorted():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+    book.add(Contact("Alice Brown", "07234567890"))
+    book.add(Contact("Joanna Lee", "07345678901"))
+
+    names = [contact.name for contact in book.all_sorted()]
+
+    assert names == ["Alice Brown", "Joanna Lee", "John Smith"]
+
+
+def test_search_by_name_prefix():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+    book.add(Contact("Joanna Lee", "07345678901"))
+    book.add(Contact("Alice Brown", "07234567890"))
+
+    results = book.search_prefix("Jo")
+
+    assert [contact.name for contact in results] == [
+        "Joanna Lee",
+        "John Smith"
+    ]
+
+
+def test_search_by_phone():
+    book = ContactBook()
+    book.add(Contact("John Smith", "07123456789"))
+    book.add(Contact("Alice Brown", "07234567890"))
+
+    results = book.search_phone("07123")
+
+    assert [contact.name for contact in results] == ["John Smith"]

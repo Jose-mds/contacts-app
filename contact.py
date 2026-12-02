@@ -1,3 +1,4 @@
+
 class Contact:
     """A single contact record."""
 
@@ -7,6 +8,9 @@ class Contact:
 
         if not name:
             raise ValueError("Name cannot be empty.")
+
+        if not phone or not all(c.isdigit() or c in "+- ()" for c in phone):
+            raise ValueError("Phone must contain only digits, +, -, spaces or brackets.")
 
         self.name = name
         self.phone = phone
