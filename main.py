@@ -1,8 +1,7 @@
-
 from contact import Contact
 from contact_book import ContactBook
 
-
+# displays the available actions that the user can choose from
 def display_menu():
     print("\n===== CONTACTS APP =====")
     print("1. Add contact")
@@ -14,15 +13,19 @@ def display_menu():
     print("7. Search by phone number")
     print("8. Exit")
 
-
+# runs the Contacts App and handles the user's menu selections
 def main():
+# creates the contact book that stores contacts while the application is running
     book = ContactBook()
 
+# repeats the menu until the user chooses to exit
     while True:
         display_menu()
+# gets the users menu selection and removes any surrounding spaces
         choice = input("Choose an option (1-8): ").strip()
 
         try:
+# checks the selected menu option and performs the corresponding action
             if choice == "1":
                 name = input("Name: ")
                 phone = input("Phone: ")
@@ -105,9 +108,10 @@ def main():
             else:
                 print("Invalid option. Please choose between 1 and 8.")
 
+# handles invalid contact information without crashing the application
         except ValueError as error:
             print("Error:", error)
 
-
+# runs the application only when this file is started directly
 if __name__ == "__main__":
     main()

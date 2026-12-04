@@ -1,10 +1,10 @@
-
 from contact import Contact
 from hashmap import HashMap
 from contact_book import ContactBook
 
 
-# HashMap tests
+# hashMap tests
+# tests insertion, retrieval, updating, removal and resizing
 
 def test_put_and_get():
     contacts = HashMap()
@@ -40,7 +40,7 @@ def test_remove_missing_contact():
 
     assert result is False
 
-
+# checks the hash map doubles its capacity when the load factor exceeds 0.75
 def test_hashmap_resizes():
     contacts = HashMap()
 
@@ -51,7 +51,8 @@ def test_hashmap_resizes():
     assert len(contacts) == 7
 
 
-# Contact tests
+# contact tests
+# tests contact creation and checks that invalid information is rejected
 
 def test_create_contact():
     contact = Contact("John Smith", "07123456789", "john@email.com")
@@ -77,7 +78,8 @@ def test_contact_rejects_invalid_phone():
         assert True
 
 
-# ContactBook tests
+# contactBook tests
+# tests the main contact management features including searching and sorting
 
 def test_add_and_find_contact():
     book = ContactBook()
@@ -130,7 +132,7 @@ def test_contacts_are_sorted():
 
     assert names == ["Alice Brown", "Joanna Lee", "John Smith"]
 
-
+# checks that searching for a name prefix returns the correct matching contact
 def test_search_by_name_prefix():
     book = ContactBook()
     book.add(Contact("John Smith", "07123456789"))
@@ -144,7 +146,7 @@ def test_search_by_name_prefix():
         "John Smith"
     ]
 
-
+# checks that a partial phone number can find the correct contact
 def test_search_by_phone():
     book = ContactBook()
     book.add(Contact("John Smith", "07123456789"))
