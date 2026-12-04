@@ -1,4 +1,3 @@
-
 # Contacts App
 
 # Project Overview
